@@ -496,7 +496,7 @@ function openReader(entry) {
     el.reader.classList.add("is-entering");
     el.readerClose.focus({ preventScroll: true });
   }
-  document.title = `${article.title} — Myness`;
+  document.title = `${article.title} — My News`;
 }
 
 function updateSaveButton() {
@@ -509,7 +509,7 @@ function closeReader() {
   if (el.reader.hidden) return;
   el.reader.hidden = true;
   document.body.classList.remove("reading");
-  document.title = "Myness";
+  document.title = "My News";
   readerEntry = null;
 }
 

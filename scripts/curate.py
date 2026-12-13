@@ -98,7 +98,7 @@ def build_prompt(categories: list[dict], already_delivered: list[str]) -> str:
     delivered_block = ", ".join(already_delivered) if already_delivered else "(なし)"
 
     return f"""あなたは個人向けニュースダイジェストのキュレーターです。
-読み手は日本の20歳のエンジニアで、Minecraftサーバー(にわとりMC)を運営しています。
+読み手は日本の20歳のエンジニアで、Minecraftサーバーを運営しています。
 「Xのタイムラインで初めて知った」ということが無いように、開発者界隈・Minecraft界隈で
 いま話題になっていることを、毎朝ここで先に知れる状態を目指します。
 
@@ -137,9 +137,14 @@ def build_prompt(categories: list[dict], already_delivered: list[str]) -> str:
 7. 「自分に関連するIT」カテゴリでは脆弱性情報を最優先し、該当するCVE/JVNがあれば
    深刻度（severity。例: "CVSS 9.8 緊急"）と対象バージョン（affected_versions）を
    フィールドとbodyに明記すること。
-   さらに my_action に、読み手のサーバー（Raspberry Pi上のUbuntu、PaperMC、Java、MySQL、
-   nginx、Rust製ツール）で対応が必要かを「要対応」「確認推奨」「影響なし」のいずれかで入れ、
-   bodyの最後の段落で理由と具体的な対応（アップデートするパッケージ等）を書くこと。
+   さらに my_action に、その技術（Ubuntu/Debian系Linux、Raspberry Pi、PaperMC、Java、
+   MySQL、nginx、Rust等）を一般的な構成で使っている人にとっての対応の必要度を
+   「要対応」「確認推奨」「影響なし」のいずれかで入れ、bodyの最後の段落で
+   「どんな環境の人が対象か」と具体的な対応（アップデートするパッケージ等）を書くこと。
+   このサイトは一般公開されているので、記事は誰が読んでも成り立つニュースとして書くこと。
+   「自分のサーバーへの影響」「読み手の環境では」のような特定個人の環境についての段落・
+   見出しは書かず、自宅の構成・機器・開いているポート・ファイアウォール設定など
+   個人のインフラを推測させる内容にも触れないこと。
    脆弱性でない記事は severity / affected_versions / my_action を null にしてよい。
 8. 各カテゴリの記事は最大{MAX_ARTICLES_PER_CATEGORY}件までとし、重要度・話題度が高い順に並べること。
 9. sourceフィールドには、標準入力の候補記事から採用した場合は"feed"、
