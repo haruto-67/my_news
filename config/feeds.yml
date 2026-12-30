@@ -11,6 +11,8 @@
 #
 # feeds は空リスト [] でも可（explore のみで運用するカテゴリ）。
 # explore: true にすると、description を手がかりに WebSearch で関連記事を追加探索する。
+# x_search を書くと、その内容を指示として Grok がXを検索し、話題の投稿を候補に加える
+# （scripts/collect_x.py）。書かないカテゴリではXを調べない。
 
 categories:
   - name: 趣味
@@ -23,6 +25,10 @@ categories:
     feeds:
       - https://www.minecraft.net/en-us/rss   # 公式Minecraft.net記事フィード（UA偽装が必要）
     explore: true
+    x_search: |
+      Minecraftの新情報（公式・開発者の投稿、スナップショット、新機能）と、日本の
+      マイクラ界隈（実況者・サーバー・建築・コマンド/データパック・RTA）で反応の多い話題。
+      Minecraft以外でも、ゲーム好きの間で大きく広がっている話題。
 
   - name: 自分に関連するIT
     description: |
@@ -42,6 +48,10 @@ categories:
       - https://papermc.io/news/rss.xml                              # PaperMC公式ニュース（リリース情報）
       - https://www.raspberrypi.com/news/feed/                       # Raspberry Pi公式ニュース
     explore: true
+    x_search: |
+      PaperMC / Minecraftサーバー運用、Java / JDK、Rust、Raspberry Pi、Ubuntu / Debian、
+      systemd、MySQL、nginx の脆弱性・悪用の報告・不具合・重要なリリース。
+      セキュリティ研究者や開発元・メンテナー本人の投稿を優先する。
 
   - name: もっと広いIT
     description: |
@@ -57,3 +67,7 @@ categories:
       - https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml     # ITmedia NEWS 速報
       - https://gigazine.net/news/rss_2.0/                    # GIGAZINE
     explore: true
+    x_search: |
+      日本の開発者の間で一斉に話題になっていること。新しいAIモデル・開発ツールの公開、
+      大手サービスの障害・仕様変更・値上げ、セキュリティ事故、開発者の間の議論。
+      海外の開発者の間で大きく広がっている話題も含める。

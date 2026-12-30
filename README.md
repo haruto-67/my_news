@@ -11,6 +11,7 @@ Discord（速報）と GitHub Pages（ダッシュボード）に配信する。
 ```
 config/feeds.yml     カテゴリ定義・購読フィード・explore設定（編集ポイント）
 scripts/collect.py    固定RSSソースから直近N時間の新着を収集
+scripts/collect_x.py  GrokのX検索で、Xで話題の投稿をカテゴリごとに収集（失敗しても配信は続く）
 scripts/curate.py     claude -p にexplore(WebSearch)・分類・要約をまとめて実行させる
 scripts/fetch_images.py   各記事に元記事のOGP画像URL(image)を付け足す
 scripts/notify_discord.py  Discord webhookへembed形式で通知
@@ -46,6 +47,8 @@ deploy/crontab.example cron登録例
    サブスク認証はヘッドレスCIでは通せないため、この認証済みPi上でcronを回す設計になっている。
    `claude` が `~/.local/bin` 等PATHの通っていない場所にある場合、cronのPATHにも追加すること
    （下記cron例を参照）。
+   Xの収集には `grok` CLI も使う。`grok login --device-auth` で認証しておく（未認証・未導入なら
+   Xの分だけ飛ばして配信する）。`~/.grok/bin` はPATHに無くてもスクリプトが探す。
 4. GitHubへのpush用に、Pi上でこのリポジトリ専用のSSHキーを発行する
    （`ssh-keygen -t ed25519 -f ~/.ssh/my_news_deploy -N ""`）。公開鍵をGitHubの
    リポジトリ Settings → Deploy keys に write権限付きで登録し（`gh repo deploy-key add`
@@ -68,7 +71,8 @@ deploy/crontab.example cron登録例
 
 ```bash
 .venv/bin/python scripts/collect.py --hours 24 --out /tmp/articles.json
-.venv/bin/python scripts/curate.py --in /tmp/articles.json --out data/$(date +%F).json
+.venv/bin/python scripts/collect_x.py --out /tmp/x_posts.json
+.venv/bin/python scripts/curate.py --in /tmp/articles.json --x /tmp/x_posts.json --out data/$(date +%F).json
 .venv/bin/python scripts/fetch_images.py data/$(date +%F).json
 .venv/bin/python scripts/build_index.py
 .venv/bin/python scripts/notify_discord.py data/$(date +%F).json
@@ -80,6 +84,7 @@ deploy/crontab.example cron登録例
 
 - 「こういう記事もほしい」        → 該当カテゴリの `description` に一文追加
 - 「この固定ソースも確実に見たい」 → `feeds` にURLを一行追加
+- 「Xでこういう話題を拾いたい」    → `x_search` に一文追加（消すとそのカテゴリはXを調べない）
 - 「カテゴリを増やしたい」        → ブロックをコピーして `name` を変更
 - カテゴリごとにDiscordチャンネルを分けたい場合は、`.env` に
   `DISCORD_WEBHOOK_URL_XXX` を追加し、そのカテゴリに `discord_webhook_env: DISCORD_WEBHOOK_URL_XXX`
