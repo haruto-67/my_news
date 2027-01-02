@@ -1,6 +1,15 @@
 {
   "dates": [
     {
+      "date": "2027-01-03",
+      "file": "2027-01-03.json",
+      "article_counts": {
+        "趣味": 8,
+        "自分に関連するIT": 6,
+        "もっと広いIT": 8
+      }
+    },
+    {
       "date": "2027-01-02",
       "file": "2027-01-02.json",
       "article_counts": {
